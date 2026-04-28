@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Danh sách nhân viên</title>
+</head>
+<body>
+
+<h2>Danh sách nhân viên</h2>
+
+<form method="get" th:action="@{/employees}">
+    <input type="text" name="keyword" th:value="${keyword}">
+    <button>Tìm</button>
+</form>
+
+<a th:href="@{/employees/add}">Thêm mới</a>
+
+<table border="1">
+    <tr>
+        <th>#</th>
+        <th><a th:href="@{/employees(sortBy='fullName', direction=${direction=='asc'?'desc':'asc'})}">Tên</a></th>
+        <th>Chức vụ</th>
+        <th><a th:href="@{/employees(sortBy='salary', direction=${direction=='asc'?'desc':'asc'})}">Lương</a></th>
+        <th><a th:href="@{/employees(sortBy='hireDate', direction=${direction=='asc'?'desc':'asc'})}">Ngày</a></th>
+        <th>Email</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="e, i : ${employees}">
+        <td th:text="${i.index + 1}"></td>
+        <td th:text="${e.fullName}"></td>
+        <td th:text="${e.position}"></td>
+        <td th:text="${e.salary}"></td>
+        <td th:text="${e.hireDate}"></td>
+        <td th:text="${e.email}"></td>
+        <td>
+            <a th:href="@{/employees/edit/{id}(id=${e.id})}">Sửa</a>
+            <a th:href="@{/employees/delete/{id}(id=${e.id})}"
+               onclick="return confirm('Xóa?')">Xóa</a>
+        </td>
+    </tr>
+</table>
+
+<div th:if="${#lists.isEmpty(employees)}">
+    Chưa có nhân viên nào trong công ty.
+</div>
+
+<!-- Pagination -->
+<div>
+    <a th:if="${currentPage > 0}"
+       th:href="@{/employees(page=${currentPage-1})}">Prev</a>
+
+    <span th:text="${currentPage+1} + '/' + ${totalPages}"></span>
+
+    <a th:if="${currentPage < totalPages-1}"
+       th:href="@{/employees(page=${currentPage+1})}">Next</a>
+</div>
+
+</body>
+</html>

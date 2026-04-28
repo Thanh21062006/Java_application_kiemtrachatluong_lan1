@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Form nhân viên</title>
+</head>
+<body>
+
+<h2>Nhập nhân viên</h2>
+
+<form th:action="@{${employee.id} == null ? '/employees/add' : '/employees/edit'}"
+      th:object="${employee}" method="post">
+
+    <input type="hidden" th:field="*{id}"/>
+
+    Tên: <input th:field="*{fullName}"><br>
+    Chức vụ: <input th:field="*{position}"><br>
+    Lương: <input th:field="*{salary}"><br>
+    Ngày: <input type="date" th:field="*{hireDate}"><br>
+    Email: <input th:field="*{email}"><br>
+
+    <button>Lưu</button>
+</form>
+
+</body>
+</html>
